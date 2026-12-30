@@ -103,7 +103,7 @@ The file is identified using AcoustID. Wait for the result. The original file is
 
 ## Windows metadata
 
-While music is playing, select Windows metadata in the add-on menu. This queries the current media session using PowerShell without recording audio. It depends on player support and Windows policies.
+While music is playing, select Windows metadata in the add-on menu. This queries the media sessions exposed to Windows, prioritizing the current session if it is playing. It records no audio, requires no API key and contacts no external services. It only works with players that share metadata with Windows. If no player supplies a title, this option cannot identify a song by its sound. Playback not confirmed means the current session supplied a title but did not confirm that it was playing. If there is an error, use Open diagnostics to view diagnostico-metadados.json.
 
 ## Results
 
@@ -111,7 +111,7 @@ The results dialog displays the title, artist and match score when available. Us
 
 ## Diagnostics and privacy
 
-Open diagnostics provides access to audio.wav, diagnostico.json and diagnostico-ficheiro.json when present.
+Open diagnostics provides access to audio.wav, diagnostico.json, diagnostico-ficheiro.json and diagnostico-metadados.json when present. Review diagnostic contents before sharing them.
 
 Settings are stored in identificadorMusicaNVDA.json in the NVDA configuration directory. For a standard installation, the path is `%APPDATA%\nvda\identificadorMusicaNVDA.json`.
 

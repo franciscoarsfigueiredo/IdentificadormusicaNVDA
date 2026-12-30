@@ -6,7 +6,7 @@ import globalPluginHandler, scriptHandler, ui, tones, gui, wx, config, globalVar
 import datetime
 import os, json, threading, subprocess, urllib.request, urllib.parse, urllib.error, wave, struct, math
 from .capture import capture, microphones
-from . import services17
+from . import services17, windowsMedia
 import addonHandler
 addonHandler.initTranslation()
 
@@ -260,14 +260,25 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             except OSError: pass
             if not self.dead: wx.CallAfter(self.finish,msg,matches)
     def mediaInfo(self,event=None):
-        if self.busy or globalVars.appArgs.secure: return
+        if globalVars.appArgs.secure: return
+        if self.busy: ui.message(_('Identificação em curso.')); return
         self.busy=True
+        ui.message(_('A consultar os metadados do Windows.'))
         def run():
+            report={}; matches=[]
             try:
-                title,artist=services17.media()
-                msg=_('Metadados do Windows'); matches=[(None,title,artist)]
-            except Exception as e: msg=str(e); matches=[]
-            if not self.dead: wx.CallAfter(self.finish,msg,matches)
+                title,artist,playing=windowsMedia.query(report)
+                msg=_('Metadados do Windows') if playing else _('Metadados do Windows (reprodução não confirmada).')
+                matches=[(None,title,artist)]
+            except Exception as e:
+                msg=str(e); report['error']=msg
+            finally:
+                try:
+                    os.makedirs(self.diagnostics,exist_ok=True)
+                    with open(os.path.join(self.diagnostics,'diagnostico-metadados.json'),'w',encoding='utf-8') as f:
+                        json.dump(services17.redactReport(report,self.load()),f,ensure_ascii=False,indent=2)
+                except OSError: pass
+                if not self.dead: wx.CallAfter(self.finish,msg,matches)
         threading.Thread(target=run,daemon=True).start()
     def showResults(self,msg,matches):
         gui.mainFrame.prePopup()

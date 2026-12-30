@@ -9,3 +9,4 @@ Primeira versão independente do Identificador de Música NVDA, destinada à loj
 - Identificador, dados de configuração, atalhos, diagnóstico e pasta Chromaprint separados da edição anterior.
 - Pesquisa automática em serviços pagos desativada por defeito.
 - Documentação e licenciamento revistos.
+- Consulta de metadados em várias sessões do Windows, com prioridade à reprodução ativa, mensagens detalhadas e diagnóstico local.

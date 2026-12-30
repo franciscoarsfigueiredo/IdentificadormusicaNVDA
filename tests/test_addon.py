@@ -88,6 +88,81 @@ class RecognitionTests(unittest.TestCase):
             self.assertEqual(request.full_url,"https://api.acoustid.org/v2/lookup")
             self.assertIn(b"duration=180",request.data)
 
+class WindowsMetadataTests(unittest.TestCase):
+    def result(self, data, returncode=0, stderr=b''):
+        return types.SimpleNamespace(
+            stdout=json.dumps(data, ensure_ascii=False).encode('utf-8'),
+            stderr=stderr, returncode=returncode)
+
+    def test_playing_metadata(self):
+        media=plugin.windowsMedia
+        report={}
+        with patch.object(media.subprocess, 'run', return_value=self.result(
+            {'status':'ok','title':'Canção','artist':'Intérprete','playback':'Playing','sessions':[]}
+        )) as run:
+            self.assertEqual(media.query(report), ('Canção','Intérprete',True))
+            args=run.call_args.args[0]
+            self.assertIn('-Command',args)
+            self.assertNotIn('-ExecutionPolicy',args)
+            self.assertNotIn('title', report)
+            self.assertEqual(report['playback'],'Playing')
+            self.assertIn('GetSessions()',media.COMMAND)
+            self.assertIn('GetCurrentSession()',media.COMMAND)
+            media.COMMAND.encode('ascii')
+
+    def test_unconfirmed_playback(self):
+        media=plugin.windowsMedia
+        with patch.object(media.subprocess,'run',return_value=self.result({'status':'ok','title':'Test','playback':'Unknown'})):
+            self.assertEqual(media.query({}),('Test','',False))
+
+    def test_distinct_no_match_messages(self):
+        media=plugin.windowsMedia
+        for status, message in (
+            ('no_session','Nenhuma sessão'),
+            ('no_playing','nenhuma está em reprodução'),
+            ('no_title','não disponibilizou o título'),
+        ):
+            report={}
+            with self.subTest(status=status), patch.object(media.subprocess,'run',return_value=self.result({'status':status,'sessions':[]})):
+                with self.assertRaisesRegex(RuntimeError,message):
+                    media.query(report)
+                self.assertEqual(report['status'],status)
+
+    def test_winrt_error_detail(self):
+        media=plugin.windowsMedia
+        report={}
+        with patch.object(media.subprocess,'run',return_value=self.result(
+            {'status':'error','stage':'request_manager','detail':'Example WinRT error'},returncode=1)):
+            with self.assertRaisesRegex(RuntimeError,'Não foi possível consultar'):
+                media.query(report)
+        self.assertEqual(report['stage'],'request_manager')
+        self.assertEqual(report['detail'],'Example WinRT error')
+
+    def test_invalid_response_and_stderr(self):
+        media=plugin.windowsMedia
+        report={}
+        with patch.object(media.subprocess,'run',return_value=types.SimpleNamespace(
+            stdout=b'',stderr=b'Example PowerShell failure',returncode=1)):
+            with self.assertRaises(RuntimeError): media.query(report)
+        self.assertEqual(report['status'],'invalid_response')
+        self.assertEqual(report['stderr'],'Example PowerShell failure')
+
+    def test_launch_failure_and_timeout(self):
+        media=plugin.windowsMedia
+        for exc,status in ((OSError('example'),'launch_error'),
+                           (media.subprocess.TimeoutExpired('example',30),'timeout')):
+            report={}
+            with self.subTest(status=status), patch.object(media.subprocess,'run',side_effect=exc):
+                with self.assertRaises(RuntimeError): media.query(report)
+                self.assertEqual(report['status'],status)
+
+    def test_native_powershell_preferred(self):
+        media=plugin.windowsMedia
+        with patch.object(media.os.path,'isfile',return_value=True):
+            self.assertIn('Sysnative',media.powershell_path())
+        with patch.object(media.os.path,'isfile',return_value=False):
+            self.assertIn('System32',media.powershell_path())
+
 class PackageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

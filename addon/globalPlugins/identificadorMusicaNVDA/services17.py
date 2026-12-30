@@ -4,7 +4,7 @@
 # Adapted for the independent NVDA edition on 2026-12-30.
 import addonHandler
 addonHandler.initTranslation()
-import json, urllib.request, urllib.parse, urllib.error, uuid, time, hmac, hashlib, base64, wave, io, subprocess, os, re
+import json, urllib.request, urllib.parse, urllib.error, uuid, time, hmac, hashlib, base64, wave, io, re
 
 def redact(text,s):
     for k in ('key','user','audd','acr_key','acr_secret'):
@@ -63,9 +63,3 @@ def lookup(service,path,s,report):
     if code!=0: raise RuntimeError('ACRCloud: '+redact(str(status),s))
     return [(None,t['title'],', '.join(a.get('name','') for a in t.get('artists',[]))) for t in r.get('metadata',{}).get('music',[]) if t.get('title')]
 
-def media():
-    script=os.path.join(os.path.dirname(__file__),'media.ps1')
-    exe=os.path.join(os.environ.get('SystemRoot',r'C:\Windows'),'System32','WindowsPowerShell','v1.0','powershell.exe')
-    r=subprocess.run([exe,'-NoProfile','-NonInteractive','-File',script],capture_output=True,timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
-    if r.returncode: raise RuntimeError(_('Não foi possível consultar os metadados do Windows.'))
-    data=json.loads(r.stdout.decode('utf-8-sig')); return data['title'],data.get('artist','')

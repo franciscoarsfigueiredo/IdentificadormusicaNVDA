@@ -59,11 +59,11 @@
 <p>Alternatively, use Identify file in the add-on menu.</p>
 <p>The file is identified using AcoustID. Wait for the result. The original file is not modified.</p>
 <h2>Windows metadata</h2>
-<p>While music is playing, select Windows metadata in the add-on menu. This queries the current media session using PowerShell without recording audio. It depends on player support and Windows policies.</p>
+<p>While music is playing, select Windows metadata in the add-on menu. This queries the media sessions exposed to Windows, prioritizing the current session if it is playing. It records no audio, requires no API key and contacts no external services. It only works with players that share metadata with Windows. If no player supplies a title, this option cannot identify a song by its sound. Playback not confirmed means the current session supplied a title but did not confirm that it was playing. If there is an error, use Open diagnostics to view diagnostico-metadados.json.</p>
 <h2>Results</h2>
 <p>The results dialog displays the title, artist and match score when available. Use Copy information to copy the results or Close to exit.</p>
 <h2>Diagnostics and privacy</h2>
-<p>Open diagnostics provides access to audio.wav, diagnostico.json and diagnostico-ficheiro.json when present.</p>
+<p>Open diagnostics provides access to audio.wav, diagnostico.json, diagnostico-ficheiro.json and diagnostico-metadados.json when present. Review diagnostic contents before sharing them.</p>
 <p>Settings are stored in identificadorMusicaNVDA.json in the NVDA configuration directory. For a standard installation, the path is <code>%APPDATA%\nvda\identificadorMusicaNVDA.json</code>.</p>
 <p>API keys are stored locally in plain text. Do not share this file. Audio is sent to the selected acoustic recognition services; AcoustID receives the fingerprint and file duration. The recording remains available locally for retrying searches.</p>
 <h2>Licenses</h2>

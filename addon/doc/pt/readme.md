@@ -105,7 +105,7 @@ O ficheiro é identificado pelo AcoustID. Aguarde o resultado. O ficheiro origin
 
 ## Metadados do Windows
 
-Com a música a tocar, escolha Metadados do Windows no menu do extra. Esta opção consulta a sessão multimédia atual através do PowerShell, sem captar áudio. Depende do suporte do leitor multimédia e das políticas do Windows.
+Com a música a tocar, escolha Metadados do Windows no menu do extra. Esta opção consulta as sessões multimédia disponibilizadas ao Windows, dando prioridade à sessão atual se estiver em reprodução. Não capta áudio, não precisa de chaves API e não contacta serviços externos. Apenas funciona com leitores que partilham metadados com o Windows. Se nenhum leitor comunicar o título, não é possível determinar a música pelo som através desta opção. A indicação reprodução não confirmada significa que a sessão atual forneceu um título, mas não confirmou que estava a tocar. Em caso de erro, utiliza Abrir diagnóstico para consultar diagnostico-metadados.json.
 
 ## Resultados
 
@@ -113,7 +113,7 @@ A janela de resultados apresenta o título, o intérprete e a pontuação de cor
 
 ## Diagnóstico e privacidade
 
-A opção Abrir diagnóstico dá acesso à gravação audio.wav e aos ficheiros diagnostico.json e diagnostico-ficheiro.json, quando existentes.
+A opção Abrir diagnóstico dá acesso à gravação audio.wav e aos ficheiros diagnostico.json, diagnostico-ficheiro.json e diagnostico-metadados.json, quando existentes. Revê o conteúdo dos diagnósticos antes de os partilhar.
 
 As configurações são guardadas no ficheiro identificadorMusicaNVDA.json, na pasta de configuração do NVDA. Numa instalação normal, o caminho é `%APPDATA%\nvda\identificadorMusicaNVDA.json`.
 
