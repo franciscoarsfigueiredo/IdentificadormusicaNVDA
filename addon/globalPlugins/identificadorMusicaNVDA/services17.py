@@ -35,7 +35,7 @@ def multipart(url,fields,name,audio,report):
     for k,v in fields.items():
         chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
     chunks.extend([f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"; filename="audio.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode(),audio,f'\r\n--{boundary}--\r\n'.encode()])
-    req=urllib.request.Request(url,data=b''.join(chunks),headers={'Content-Type':'multipart/form-data; boundary='+boundary,'User-Agent':'identificadorMusicaNVDA/2.1'})
+    req=urllib.request.Request(url,data=b''.join(chunks),headers={'Content-Type':'multipart/form-data; boundary='+boundary,'User-Agent':'identificadorMusicaNVDA/1.0'})
     try:
         with urllib.request.urlopen(req,timeout=35) as r: report['http_status']=r.status; return json.loads(r.read())
     except urllib.error.HTTPError as e: report['http_status']=e.code; raise RuntimeError('HTTP '+str(e.code)) from None

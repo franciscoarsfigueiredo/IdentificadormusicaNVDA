@@ -191,7 +191,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         fp=json.loads(r.stdout)
         report['chromaprint']={'duration':fp['duration'],'fingerprint_length':len(fp['fingerprint'])}
         params={'duration':round(fp['duration']),'fingerprint':fp['fingerprint'],'meta':'recordings'}
-        headers={'Acoustid-App-Key':key,'User-Agent':'identificadorMusicaNVDA/2.1','Content-Type':'application/x-www-form-urlencoded'}
+        headers={'Acoustid-App-Key':key,'User-Agent':'identificadorMusicaNVDA/1.0','Content-Type':'application/x-www-form-urlencoded'}
         if settings.get('user'): headers['Acoustid-User-Key']=settings['user']
         data=urllib.parse.urlencode(params).encode()
         req=urllib.request.Request('https://api.acoustid.org/v2/lookup',data=data,headers=headers)

@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## 2.1
+## 1.0
 
 Primeira versão independente do Identificador de Música NVDA, destinada à loja oficial.
 - Identificação de áudio do sistema e microfone através de AudD e ACRCloud.
