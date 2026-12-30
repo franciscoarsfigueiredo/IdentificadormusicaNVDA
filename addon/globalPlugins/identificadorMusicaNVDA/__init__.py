@@ -272,6 +272,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                     msg=_('Metadados apresentados pelo Winamp.')
                 elif source=='wmp':
                     msg=_('Metadados do Windows Media Player clássico.')
+                elif source=='vlc':
+                    msg=_('Metadados apresentados pelo VLC.') if playing else _('Metadados apresentados pelo VLC (reprodução não confirmada).')
                 else:
                     msg=_('Metadados do Windows') if playing else _('Metadados do Windows (reprodução não confirmada).')
                 matches=[(None,title,artist)]

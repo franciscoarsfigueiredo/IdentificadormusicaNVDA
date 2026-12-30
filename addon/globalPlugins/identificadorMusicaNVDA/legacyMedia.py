@@ -10,7 +10,7 @@ import subprocess
 import addonHandler
 addonHandler.initTranslation()
 
-from . import windowsMedia, wmpRemote
+from . import windowsMedia, wmpRemote, vlcMedia
 
 # Public Winamp SDK's scalar IPC_ISPLAYING and IPC_GETLISTPOS messages.
 # These return integers, unlike IPC_GETPLAYLISTTITLE (an in-process pointer).
@@ -174,9 +174,22 @@ def query(report):
                     return result[0], result[1], True, name
             except Exception as e:
                 attempt.update(status='error', detail=str(e))
-    if unknown:
-        report.update(status='ok', source='windows', playback='Unknown')
-        return unknown
+    vlc_report = attempts['vlc'] = {}
+    unknown_vlc = None
+    try:
+        vlc_result = vlcMedia.query(vlc_report)
+        if vlc_result:
+            title, artist, playing = vlc_result
+            if playing:
+                report.update(status='ok', source='vlc')
+                return title, artist, True, 'vlc'
+            unknown_vlc = (title, artist, False, 'vlc')
+    except Exception as e:
+        vlc_report.update(status='error', detail=str(e))
+    if unknown or unknown_vlc:
+        result = unknown or unknown_vlc
+        report.update(status='ok', source=result[3], playback='Unknown')
+        return result
     report['status'] = 'no_match'
     if any(attempt.get('status') not in ('not_running','not_playing')
            for key, attempt in attempts.items() if key != 'windows'):

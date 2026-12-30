@@ -110,8 +110,9 @@ The add-on tries the following methods in order:
 - Windows media sessions (SMTC): retrieves the title and artist provided by compatible players, preferring a playing session.
 - Winamp: while it is playing, reads the player window caption. With the Artist - Track format, separates the two fields. Custom formats may produce only the displayed description. Hidden or scrolling captions may not work.
 - Windows Media Player Legacy: attempts a temporary read-only connection to the existing player through Microsoft's documented COM interface. Results are returned only if the player confirms playback. The query is isolated in PowerShell and uses original C# source compiled locally by Windows; no DLLs are distributed. This integration can depend on player installation and Windows policies.
+- VLC (classic desktop player, Qt interface): reads the existing VLC window caption and attempts to confirm playback through Windows accessibility information, without pressing any buttons. With the Artist - Track format, separates the two fields. No plugins, web interface, password or changes to VLC preferences are required. The player must display the track information in its title; other languages, versions, skins and inaccessible playback controls may prevent playback confirmation.
 
-If multiple players are playing, the methods are tried in the stated order. To test a particular player, leave only that player playing. Playback not confirmed means a Windows session supplied a title without confirming that it was playing.
+If multiple players are playing, the methods are tried in the stated order. To test a particular player, leave only that player playing. Playback not confirmed means that a track description was available, but playback could not be confirmed.
 
 If no player provides a title by these methods, this option cannot identify a song by its sound. If there is an error, use Open diagnostics to view diagnostico-metadados.json.
 

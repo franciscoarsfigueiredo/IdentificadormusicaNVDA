@@ -270,8 +270,93 @@ class LegacyMetadataTests(unittest.TestCase):
             self.assertIn('error',report['attempts']['windows'])
 
     def test_unconfirmed_windows_fallback(self):
-        with patch.object(self.legacy.windowsMedia,'query',return_value=('Provisional','Artist',False)),patch.object(self.legacy,'PlayerWindows'),patch.object(self.legacy,'query_winamp',return_value=None),patch.object(self.legacy,'query_wmp',return_value=None):
+        with patch.object(self.legacy.windowsMedia,'query',return_value=('Provisional','Artist',False)),patch.object(self.legacy,'PlayerWindows'),patch.object(self.legacy,'query_winamp',return_value=None),patch.object(self.legacy,'query_wmp',return_value=None),patch.object(self.legacy.vlcMedia,'query',return_value=None):
             self.assertEqual(self.legacy.query({}),('Provisional','Artist',False,'windows'))
+
+class VLCMetadataTests(unittest.TestCase):
+    def setUp(self):
+        self.legacy=plugin.legacyMedia
+        self.vlc=self.legacy.vlcMedia
+
+    def output(self,*data):
+        return ("\n".join(json.dumps(obj,ensure_ascii=False) for obj in data)+"\n").encode('utf-8')
+
+    def result(self,*data):
+        return types.SimpleNamespace(stdout=self.output(*data),stderr=b'',returncode=0)
+
+    def test_caption_format_and_localization(self):
+        self.assertEqual(self.vlc.parse_caption('Artista - Canção - VLC media player'),('Canção','Artista'))
+        self.assertEqual(self.vlc.parse_caption('Faixa - Reprodutor de Mídias VLC'),('Faixa',''))
+        self.assertEqual(self.vlc.parse_caption('A - B - C - Lecteur multimédia VLC'),('A - B - C',''))
+        self.assertIsNone(self.vlc.parse_caption('VLC media player'))
+        self.assertIsNone(self.vlc.parse_caption('Media information'))
+        self.assertIsNone(self.vlc.parse_caption('Artist - Title - Winamp'))
+
+    def test_accessibility_playback_state(self):
+        for names in (['Pause the playback'],['Pausar a reprodução'],['Mettre la lecture en pause'],['Pause']):
+            self.assertEqual(self.vlc.playback_state(names),'Playing')
+        for names in (['Play\nIf the playlist is empty, open a medium'],['Reproduzir'],['Wiedergabe']):
+            self.assertEqual(self.vlc.playback_state(names),'NotPlaying')
+        for names in ([],['Volume','Next'],['Play','Pause']):
+            self.assertEqual(self.vlc.playback_state(names),'Unknown')
+
+    def test_vlc_playing(self):
+        report={}
+        row={'caption':'Artista - Canção - VLC media player','labels':['Pausar a reprodução']}
+        with patch.object(self.vlc.subprocess,'run',return_value=self.result(
+            {'status':'captions','players':[{'caption':row['caption']}]},
+            {'status':'complete','players':[row]})) as run:
+            self.assertEqual(self.vlc.query(report),('Canção','Artista',True))
+            args=run.call_args.args[0]
+            self.assertIn('-MTA',args)
+            self.assertIn('UIAutomationClient',args[-1])
+            self.assertNotIn('-ExecutionPolicy',args)
+            self.assertNotIn('InvokePattern',args[-1])
+            self.assertEqual(run.call_args.kwargs['timeout'],12)
+        self.assertEqual(report['status'],'ok')
+        self.assertNotIn('Canção',json.dumps(report,ensure_ascii=False))
+        self.assertNotIn('labels',json.dumps(report,ensure_ascii=False))
+
+    def test_vlc_paused_changed_and_ambiguous(self):
+        caption='Sample - VLC media player'
+        for rows,expected in (
+            ([{'caption':caption,'labels':['Reproduzir']}],'not_playing'),
+            ([{'caption':caption,'labels':['Pause'],'changed':True}],'changed'),
+            ([{'caption':caption,'labels':[]},{'caption':'Other - VLC media player','labels':[]}],'ambiguous')):
+            report={}
+            with self.subTest(expected=expected),patch.object(self.vlc.subprocess,'run',return_value=self.result({'status':'complete','players':rows})):
+                self.assertIsNone(self.vlc.query(report))
+            self.assertEqual(report['status'],expected)
+
+    def test_vlc_unconfirmed_and_timeout(self):
+        row={'caption':'Song - VLC media player','labels':[]}
+        report={}
+        with patch.object(self.vlc.subprocess,'run',return_value=self.result({'status':'complete','players':[row]})):
+            self.assertEqual(self.vlc.query(report),('Song','',False))
+        self.assertEqual(report['status'],'unconfirmed')
+        report={}
+        partial=self.output({'status':'captions','players':[{'caption':row['caption']}]})+b'{"incomplete":'
+        with patch.object(self.vlc.subprocess,'run',side_effect=self.vlc.subprocess.TimeoutExpired('example',12,output=partial)):
+            self.assertEqual(self.vlc.query(report),('Song','',False))
+        self.assertTrue(report['probe_timeout'])
+        self.assertEqual(report['status'],'unconfirmed')
+
+    def test_vlc_not_running(self):
+        report={}
+        with patch.object(self.vlc.subprocess,'run',return_value=self.result({'status':'not_running'})):
+            self.assertIsNone(self.vlc.query(report))
+        self.assertEqual(report['status'],'not_running')
+
+    def test_vlc_fallback_priority(self):
+        for windows,vlc,expected in (
+            (('Windows','Artist',False),('VLC','Artist',True),('VLC','Artist',True,'vlc')),
+            (('Windows','Artist',False),('VLC','Artist',False),('Windows','Artist',False,'windows')),
+            (None,('VLC','Artist',False),('VLC','Artist',False,'vlc')),
+        ):
+            report={}
+            with self.subTest(expected=expected),patch.object(self.legacy.windowsMedia,'query',return_value=windows,side_effect=None if windows else RuntimeError('No session')),patch.object(self.legacy,'PlayerWindows'),patch.object(self.legacy,'query_winamp',return_value=None),patch.object(self.legacy,'query_wmp',return_value=None),patch.object(self.vlc,'query',return_value=vlc):
+                self.assertEqual(self.legacy.query(report),expected)
+            self.assertEqual(report['source'],expected[3])
 
 class PackageTests(unittest.TestCase):
     @classmethod

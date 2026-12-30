@@ -11,3 +11,4 @@ Primeira versão independente do Identificador de Música NVDA, destinada à loj
 - Documentação e licenciamento revistos.
 - Consulta de metadados em várias sessões do Windows, com prioridade à reprodução ativa, mensagens detalhadas e diagnóstico local.
 - Métodos locais alternativos para Winamp e Windows Media Player clássico, com indicação da origem e diagnóstico por método.
+- Consulta local do VLC clássico através do título da janela e da interface de acessibilidade do Windows, sem instalação de plugins nem alterações de configuração.

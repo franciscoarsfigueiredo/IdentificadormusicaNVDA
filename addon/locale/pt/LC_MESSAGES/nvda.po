@@ -1,11 +1,11 @@
 msgid ""
 msgstr "Project-Id-Version: identificadorMusicaNVDA 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: pt\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:295
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
 msgid "\r\nCorrespondência: "
 msgstr "\r\nCorrespondência: "
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:295
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
 msgid "\r\nIntérprete: "
 msgstr "\r\nIntérprete: "
 
@@ -17,7 +17,7 @@ msgstr "A captar áudio durante {duration} segundos."
 msgid "A consultar os metadados do Windows."
 msgstr "A consultar os metadados do Windows."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:310
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:312
 msgid "A consultar {service}."
 msgstr "A consultar {service}."
 
@@ -85,19 +85,19 @@ msgstr "Configuração guardada."
 msgid "Configuração..."
 msgstr "Configuração..."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:299
 msgid "Copiar informação"
 msgstr "Copiar informação"
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:296
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:298
 msgid "Correspondências encontradas"
 msgstr "Correspondências encontradas"
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:294
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:296
 msgid "Correspondências encontradas:"
 msgstr "Correspondências encontradas:"
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:295
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
 msgid "Desconhecido"
 msgstr "Desconhecido"
 
@@ -129,7 +129,7 @@ msgstr "Escolhe o serviço para pesquisar o áudio guardado."
 msgid "Existem sessões multimédia, mas nenhuma está em reprodução."
 msgstr "Existem sessões multimédia, mas nenhuma está em reprodução."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:304
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:306
 msgid "Fechar"
 msgstr "Fechar"
 
@@ -169,7 +169,7 @@ msgstr "Identificação cancelada."
 msgid "Identificação em curso."
 msgstr "Identificação em curso."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:302
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:304
 msgid "Informação copiada."
 msgstr "Informação copiada."
 
@@ -177,15 +177,23 @@ msgstr "Informação copiada."
 msgid "Instala o fpcalc.exe na pasta do Chromaprint. Consulta a ajuda do extra."
 msgstr "Instala o fpcalc.exe na pasta do Chromaprint. Consulta a ajuda do extra."
 
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:276
+msgid "Metadados apresentados pelo VLC (reprodução não confirmada)."
+msgstr "Metadados apresentados pelo VLC (reprodução não confirmada)."
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:276
+msgid "Metadados apresentados pelo VLC."
+msgstr "Metadados apresentados pelo VLC."
+
 #: globalPlugins/identificadorMusicaNVDA/__init__.py:272
 msgid "Metadados apresentados pelo Winamp."
 msgstr "Metadados apresentados pelo Winamp."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:44 globalPlugins/identificadorMusicaNVDA/__init__.py:276
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44 globalPlugins/identificadorMusicaNVDA/__init__.py:278
 msgid "Metadados do Windows"
 msgstr "Metadados do Windows"
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:276
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:278
 msgid "Metadados do Windows (reprodução não confirmada)."
 msgstr "Metadados do Windows (reprodução não confirmada)."
 
@@ -209,7 +217,7 @@ msgstr "Microfone predefinido do Windows"
 msgid "Música identificada por "
 msgstr "Música identificada por "
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:295
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
 msgid "Música: "
 msgstr "Música: "
 
@@ -237,7 +245,7 @@ msgstr "Não foi encontrada nenhuma música."
 msgid "Não foi possível abrir a pasta do Chromaprint."
 msgstr "Não foi possível abrir a pasta do Chromaprint."
 
-#: globalPlugins/identificadorMusicaNVDA/legacyMedia.py:184 globalPlugins/identificadorMusicaNVDA/windowsMedia.py:162 globalPlugins/identificadorMusicaNVDA/windowsMedia.py:149
+#: globalPlugins/identificadorMusicaNVDA/legacyMedia.py:197 globalPlugins/identificadorMusicaNVDA/windowsMedia.py:162 globalPlugins/identificadorMusicaNVDA/windowsMedia.py:149
 msgid "Não foi possível consultar os metadados do Windows."
 msgstr "Não foi possível consultar os metadados do Windows."
 
@@ -249,11 +257,11 @@ msgstr "Não foi possível enumerar os microfones."
 msgid "Não foi possível iniciar o PowerShell para consultar os metadados."
 msgstr "Não foi possível iniciar o PowerShell para consultar os metadados."
 
-#: globalPlugins/identificadorMusicaNVDA/legacyMedia.py:183
+#: globalPlugins/identificadorMusicaNVDA/legacyMedia.py:196
 msgid "Não foi possível obter metadados dos leitores multimédia. Consulta o diagnóstico."
 msgstr "Não foi possível obter metadados dos leitores multimédia. Consulta o diagnóstico."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:295
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:297
 msgid "Não indicada pelo serviço"
 msgstr "Não indicada pelo serviço"
 
@@ -293,7 +301,7 @@ msgstr "Repetir pesquisa"
 msgid "Repetir pesquisa..."
 msgstr "Repetir pesquisa..."
 
-#: globalPlugins/identificadorMusicaNVDA/__init__.py:291
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:293
 msgid "Resultado da identificação"
 msgstr "Resultado da identificação"
 
