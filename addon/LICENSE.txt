@@ -1,0 +1,4 @@
+Identificador de Música NVDA / Music Identifier NVDA
+Copyright Francisco Figueiredo and Francisco José Piedade.
+SPDX-License-Identifier: GPL-3.0-only
+The original source was licensed under GNU GPL version 2 or later. This independent edition is distributed under GNU GPL version 3. See COPYING.txt. External services and software installed separately by users retain their own terms.

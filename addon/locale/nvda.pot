@@ -1,0 +1,290 @@
+msgid ""
+msgstr "Project-Id-Version: identificadorMusicaNVDA 2.1\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: \nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:279
+msgid "\r\nCorrespondência: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:279
+msgid "\r\nIntérprete: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:127
+msgid "A captar áudio durante {duration} segundos."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:294
+msgid "A consultar {service}."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:127
+msgid "A pesquisar áudio guardado."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/services17.py:56
+msgid "ACRCloud: configuração incompleta"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/services17.py:58
+msgid "ACRCloud: servidor inválido"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Abrir diagnóstico"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Abrir pasta do Chromaprint"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Ajuda"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/services17.py:51
+msgid "AudD: token não configurado"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/capture.py:68
+msgid "Cancelado"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:91
+msgid "Chave ACRCloud"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:73 globalPlugins/identificadorMusicaNVDA/__init__.py:72
+msgid "Chave API de aplicação AcoustID:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:91
+msgid "Chave de utilizador AcoustID"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:244
+msgid "Configura a chave API de aplicação AcoustID."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:246 globalPlugins/identificadorMusicaNVDA/__init__.py:205
+msgid "Configura a chave de utilizador AcoustID."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:124
+msgid "Configura as credenciais do serviço {service} antes de identificar áudio."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:101
+msgid "Configuração guardada."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Configuração..."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:281
+msgid "Copiar informação"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:280
+msgid "Correspondências encontradas"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:278
+msgid "Correspondências encontradas:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:279
+msgid "Desconhecido"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:82
+msgid "Dispositivo de entrada"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:76
+msgid "Dispositivo de entrada:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:88 globalPlugins/identificadorMusicaNVDA/__init__.py:87
+msgid "Duração da captação em segundos:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:103
+msgid "Erro ao guardar a configuração: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:165 globalPlugins/identificadorMusicaNVDA/__init__.py:158
+msgid "Erro na identificação: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:113
+msgid "Escolhe o serviço para pesquisar o áudio guardado."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:288
+msgid "Fechar"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:75
+msgid "Fonte de áudio"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:74
+msgid "Fonte de áudio:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/capture.py:39
+msgid "Formato de áudio não suportado"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:105
+msgid "Identifica música através do áudio do sistema ou do microfone"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:29 globalPlugins/identificadorMusicaNVDA/__init__.py:48 globalPlugins/identificadorMusicaNVDA/__init__.py:69
+msgid "Identificador de Música NVDA"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:221
+msgid "Identificar ficheiro selecionado no Explorador"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Identificar ficheiro..."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:130 globalPlugins/identificadorMusicaNVDA/__init__.py:173
+msgid "Identificação cancelada."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:110 globalPlugins/identificadorMusicaNVDA/__init__.py:121
+msgid "Identificação em curso."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:286
+msgid "Informação copiada."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:242
+msgid "Instala o fpcalc.exe na pasta do Chromaprint. Consulta a ajuda do extra."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:268 globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Metadados do Windows"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:75
+msgid "Microfone"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:81
+msgid "Microfone anteriormente selecionado (indisponível)"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:77
+msgid "Microfone predefinido do Windows"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:253 globalPlugins/identificadorMusicaNVDA/__init__.py:161
+msgid "Música identificada por "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:279
+msgid "Música: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:125
+msgid "Não existe áudio guardado."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/capture.py:69
+msgid "Não foi captado áudio suficiente. Confirma a fonte de áudio selecionada."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:163
+msgid "Não foi encontrada nenhuma música ("
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:253
+msgid "Não foi encontrada nenhuma música."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:57
+msgid "Não foi possível abrir a pasta do Chromaprint."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/services17.py:70
+msgid "Não foi possível consultar os metadados do Windows."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:79
+msgid "Não foi possível enumerar os microfones."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:279
+msgid "Não indicada pelo serviço"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:190
+msgid "O Chromaprint não conseguiu analisar o áudio: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:147
+msgid "O áudio captado contém silêncio ou volume demasiado baixo."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:96
+msgid "Permitir pesquisa automática paga: "
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:89
+msgid "Pesquisar automaticamente no outro serviço se não houver correspondências"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:113
+msgid "Repetir pesquisa"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:44
+msgid "Repetir pesquisa..."
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:275
+msgid "Resultado da identificação"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:91
+msgid "Segredo ACRCloud"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:215
+msgid "Selecionar ficheiro musical"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:91
+msgid "Servidor ACRCloud"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:86
+msgid "Serviço de identificação"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:85
+msgid "Serviço de identificação:"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:91
+msgid "Token AudD"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:209
+msgid "pedido rejeitado"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:215
+msgid "Áudio (*.mp3;*.wav;*.flac;*.m4a;*.ogg;*.wma)"
+msgstr ""
+
+#: globalPlugins/identificadorMusicaNVDA/__init__.py:75
+msgid "Áudio do sistema"
+msgstr ""

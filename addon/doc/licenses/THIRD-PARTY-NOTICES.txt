@@ -1,0 +1,29 @@
+Identificador de Música NVDA — licensing and external services
+
+Original code: Francisco Figueiredo and Francisco José Piedade.
+Original source: GPL-2.0-or-later. This independent edition is distributed under GNU GPL version 3 (GPL-3.0-only). See ../../COPYING.txt.
+
+The package contains original Python and PowerShell source, documentation,
+and gettext translations of the add-on. It does not include third-party
+recognition engines, native extension modules, executables, separate Python
+runtimes, or third-party DLLs. It uses the Python/Windows/NVDA facilities
+already available in the user's environment.
+
+Chromaprint (fpcalc.exe) is installed separately by users who choose AcoustID.
+Its license and source are available from the official upstream project:
+https://github.com/acoustid/chromaprint
+https://github.com/acoustid/chromaprint/releases
+No Chromaprint or FFmpeg binaries are redistributed here.
+
+External services are accessed through their documented APIs. Individual
+credentials are provided by users, not included in the add-on.
+
+AcoustID: https://acoustid.org/webservice
+Free access is for non-commercial use under its guidelines.
+AudD: https://docs.audd.io/
+ACRCloud: https://docs.acrcloud.com/reference/identification-api/identification-api
+
+Use of those services remains subject to their own terms and pricing.
+Audio is sent to the selected acoustic recognition service; AcoustID receives
+a fingerprint and file duration. The add-on does not claim endorsement by
+any service provider. Windows metadata retrieval runs locally.

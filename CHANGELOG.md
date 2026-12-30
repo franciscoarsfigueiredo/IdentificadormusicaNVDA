@@ -1,0 +1,11 @@
+# Histórico de alterações
+
+## 2.1
+
+Primeira versão independente do Identificador de Música NVDA, destinada à loja oficial.
+- Identificação de áudio do sistema e microfone através de AudD e ACRCloud.
+- Identificação de ficheiros completos pelo AcoustID e metadados do Windows.
+- Sem integração não oficial ou binários externos incluídos.
+- Identificador, dados de configuração, atalhos, diagnóstico e pasta Chromaprint separados da edição anterior.
+- Pesquisa automática em serviços pagos desativada por defeito.
+- Documentação e licenciamento revistos.

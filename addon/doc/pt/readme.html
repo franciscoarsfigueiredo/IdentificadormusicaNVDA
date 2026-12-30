@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Identificador de Música NVDA</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Identificador de Música NVDA</h1>
+<h2>Informações</h2>
+<p>A informação sobre a versão e a compatibilidade com o NVDA consta do manifesto do extra, acessível através da Loja de extras ou do gestor de extras.</p>
+<p><a href="https://github.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/releases">Versões no GitHub</a></p>
+<h2>Apresentação</h2>
+<p>Este extra permite identificar músicas que estão a tocar no computador, músicas captadas pelo microfone e ficheiros musicais. Permite também consultar os metadados da música em reprodução no Windows. Esta edição independente não inclui integrações não oficiais nem binários de terceiros. A edição anterior é um extra separado.</p>
+<h2>Comandos de teclado</h2>
+<ul>
+<li>NVDA+Ctrl+Shift+M: identificar música através da fonte de áudio configurada.</li>
+<li>NVDA+Ctrl+Shift+Alt+M: identificar o ficheiro selecionado no Explorador do Windows.</li>
+</ul>
+<p>Os comandos podem ser alterados em Preferências, Definir comandos, na categoria Identificador de Música NVDA.</p>
+<h2>Menu do extra</h2>
+<p>Pressione NVDA+N e entre em Ferramentas, Identificador de Música NVDA.</p>
+<ul>
+<li>Configuração: alterar as preferências e as chaves de acesso.</li>
+<li>Identificar ficheiro: escolher um ficheiro musical e o serviço de identificação.</li>
+<li>Metadados do Windows: consultar a música em reprodução.</li>
+<li>Repetir pesquisa: pesquisar novamente a última gravação, escolhendo o serviço.</li>
+<li>Abrir pasta do Chromaprint: abrir a pasta onde deve colocar o fpcalc.exe.</li>
+<li>Abrir diagnóstico: abrir a pasta dos ficheiros de diagnóstico.</li>
+<li>Ajuda: abrir este documento.</li>
+</ul>
+<h2>Configuração</h2>
+<h3>Fonte de áudio</h3>
+<p>Escolha Áudio do sistema para identificar música reproduzida no computador ou Microfone para identificar música ambiente. Neste último caso, escolha o dispositivo de entrada ou mantenha o microfone predefinido do Windows.</p>
+<h3>Duração e serviço</h3>
+<p>Escolha AudD ou ACRCloud como serviço de identificação de áudio. Ambos requerem credenciais próprias e podem implicar custos. A duração da captação pode variar entre 10 e 120 segundos; o valor inicial é 15 segundos. AudD e ACRCloud recebem os primeiros 10 segundos da gravação.</p>
+<p>A pesquisa automática está desativada por defeito. Se a ativar, só será tentado outro serviço configurado se autorizar individualmente pesquisas automáticas pagas nesse serviço. A escolha direta de um serviço pago também pode gerar custos.</p>
+<h2>Serviços de identificação</h2>
+<h3>AcoustID</h3>
+<p>Destina-se à identificação de ficheiros musicais completos, não de gravações curtas pelo microfone ou pela placa de som. O serviço é gratuito para utilização não comercial, segundo as <a href="https://acoustid.org/webservice">condições de utilização</a>. Utiliza o Chromaprint (fpcalc.exe) para gerar uma impressão digital dos primeiros 120 segundos e envia também a duração total do ficheiro.</p>
+<p>Registe uma aplicação para obter a chave API de aplicação.</p>
+<p><a href="https://acoustid.org/new-application">Registar aplicação no AcoustID</a></p>
+<p>Obtenha também a chave de utilizador e introduza-a no campo correspondente. A partir de 1 de janeiro de 2027, esta chave é obrigatória.</p>
+<p><a href="https://acoustid.org/api-key">Obter chave de utilizador do AcoustID</a></p>
+<p>Introduza as chaves na configuração do extra.</p>
+<h4>Instalar o Chromaprint</h4>
+<p>O fpcalc.exe não acompanha o extra. Descarregue o arquivo ZIP oficial para Windows de 64 bits (windows-x86_64), por exemplo a versão 1.6.2.</p>
+<p><a href="https://github.com/acoustid/chromaprint/releases">Descarregar Chromaprint</a></p>
+<p>Descompacte o ZIP. No menu do extra, escolha Abrir pasta do Chromaprint e copie para essa pasta apenas o ficheiro fpcalc.exe.</p>
+<p>Numa instalação normal do NVDA, a pasta é:</p>
+<p><code>%APPDATA%\nvda\identificadorMusicaNVDA</code></p>
+<p>Numa versão portátil, a pasta identificadorMusicaNVDA fica dentro da configuração ativa do NVDA. A opção do menu abre sempre a pasta correta.</p>
+<p>Não é necessário reiniciar o NVDA. O executável permanece na pasta de configuração durante as atualizações do extra. Se utilizar também o extra Identificador de Música original, copie o fpcalc.exe para a pasta própria desta edição. Sem o executável, apenas a identificação por AcoustID fica indisponível.</p>
+<h3>AudD</h3>
+<p>Permite identificar áudio do sistema ou do microfone. Crie uma conta e obtenha o token API no painel do serviço.</p>
+<p><a href="https://dashboard.audd.io/">Painel do AudD</a></p>
+<p>Introduza o token no campo Token AudD. Consulte as condições e os custos na sua conta antes de utilizar o serviço.</p>
+<h3>ACRCloud</h3>
+<p>Permite identificar áudio do sistema ou do microfone. Entre na consola e crie um projeto de reconhecimento de música com a base de dados ACRCloud Music, adequado a áudio gravado (Recorded Audio).</p>
+<p><a href="https://console.acrcloud.com/">Consola do ACRCloud</a></p>
+<p>Copie os três dados do projeto para os campos correspondentes do extra: Host para Servidor ACRCloud, Access Key para Chave ACRCloud e Access Secret para Segredo ACRCloud.</p>
+<p>Consulte as condições e os custos na sua conta antes de utilizar o serviço.</p>
+<h2>Identificar música durante a reprodução</h2>
+<p>Configure a fonte de áudio e o serviço pretendido. Com a música a tocar, pressione NVDA+Ctrl+Shift+M e aguarde o resultado. Evite outras fontes de som durante a captação.</p>
+<h2>Identificar um ficheiro musical</h2>
+<p>Selecione um ficheiro no Explorador do Windows e pressione NVDA+Ctrl+Shift+Alt+M. Se o extra não conseguir obter o ficheiro selecionado, abre uma janela para o escolher.</p>
+<p>Também pode utilizar a opção Identificar ficheiro no menu do extra.</p>
+<p>O ficheiro é identificado pelo AcoustID. Aguarde o resultado. O ficheiro original não é alterado.</p>
+<h2>Metadados do Windows</h2>
+<p>Com a música a tocar, escolha Metadados do Windows no menu do extra. Esta opção consulta a sessão multimédia atual através do PowerShell, sem captar áudio. Depende do suporte do leitor multimédia e das políticas do Windows.</p>
+<h2>Resultados</h2>
+<p>A janela de resultados apresenta o título, o intérprete e a pontuação de correspondência, quando disponibilizada pelo serviço. Utilize Copiar informação para copiar o resultado ou Fechar para sair.</p>
+<h2>Diagnóstico e privacidade</h2>
+<p>A opção Abrir diagnóstico dá acesso à gravação audio.wav e aos ficheiros diagnostico.json e diagnostico-ficheiro.json, quando existentes.</p>
+<p>As configurações são guardadas no ficheiro identificadorMusicaNVDA.json, na pasta de configuração do NVDA. Numa instalação normal, o caminho é <code>%APPDATA%\nvda\identificadorMusicaNVDA.json</code>.</p>
+<p>As chaves API são guardadas localmente em texto simples. Não partilhe este ficheiro. O áudio é enviado aos serviços de reconhecimento acústico escolhidos; o AcoustID recebe a impressão digital e a duração do ficheiro. A gravação permanece localmente disponível para repetir a pesquisa.</p>
+<h2>Licenças</h2>
+<p>O código-fonte original utiliza a licença GNU GPL versão 2 ou posterior. Esta edição independente é distribuída sob a licença GNU GPL versão 3. O software instalado separadamente mantém as suas próprias licenças.</p>
+<p><a href="../../COPYING.txt">Licença GPL</a></p>
+<p><a href="../licenses/THIRD-PARTY-NOTICES.txt">Avisos de terceiros</a></p>
+<p>O pacote inclui código-fonte original Python e PowerShell, documentação e traduções gettext. Não redistribui executáveis, ambientes de execução nem bibliotecas externas de reconhecimento. Os serviços têm condições de utilização próprias.</p>
+<h2>Alterações</h2>
+<p>Consulte o <a href="https://github.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/blob/main/CHANGELOG.md">histórico de alterações</a> no GitHub.</p>
+</body></html>
