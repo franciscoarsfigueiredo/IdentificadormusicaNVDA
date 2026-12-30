@@ -103,7 +103,17 @@ The file is identified using AcoustID. Wait for the result. The original file is
 
 ## Windows metadata
 
-While music is playing, select Windows metadata in the add-on menu. This queries the media sessions exposed to Windows, prioritizing the current session if it is playing. It records no audio, requires no API key and contacts no external services. It only works with players that share metadata with Windows. If no player supplies a title, this option cannot identify a song by its sound. Playback not confirmed means the current session supplied a title but did not confirm that it was playing. If there is an error, use Open diagnostics to view diagnostico-metadados.json.
+While music is playing, select Windows metadata in the add-on menu. The query runs locally, records no audio, requires no API key and contacts no external services.
+
+The add-on tries the following methods in order:
+
+- Windows media sessions (SMTC): retrieves the title and artist provided by compatible players, preferring a playing session.
+- Winamp: while it is playing, reads the player window caption. With the Artist - Track format, separates the two fields. Custom formats may produce only the displayed description. Hidden or scrolling captions may not work.
+- Windows Media Player Legacy: attempts a temporary read-only connection to the existing player through Microsoft's documented COM interface. Results are returned only if the player confirms playback. The query is isolated in PowerShell and uses original C# source compiled locally by Windows; no DLLs are distributed. This integration can depend on player installation and Windows policies.
+
+If multiple players are playing, the methods are tried in the stated order. To test a particular player, leave only that player playing. Playback not confirmed means a Windows session supplied a title without confirming that it was playing.
+
+If no player provides a title by these methods, this option cannot identify a song by its sound. If there is an error, use Open diagnostics to view diagnostico-metadados.json.
 
 ## Results
 
@@ -111,7 +121,7 @@ The results dialog displays the title, artist and match score when available. Us
 
 ## Diagnostics and privacy
 
-Open diagnostics provides access to audio.wav, diagnostico.json, diagnostico-ficheiro.json and diagnostico-metadados.json when present. Review diagnostic contents before sharing them.
+Open diagnostics provides access to audio.wav, diagnostico.json, diagnostico-ficheiro.json and diagnostico-metadados.json when present. Review diagnostic contents before sharing them. The metadata diagnostic lists attempted methods and does not intentionally save successful track titles or artists.
 
 Settings are stored in identificadorMusicaNVDA.json in the NVDA configuration directory. For a standard installation, the path is `%APPDATA%\nvda\identificadorMusicaNVDA.json`.
 

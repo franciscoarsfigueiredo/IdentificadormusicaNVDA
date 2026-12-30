@@ -105,7 +105,17 @@ O ficheiro é identificado pelo AcoustID. Aguarde o resultado. O ficheiro origin
 
 ## Metadados do Windows
 
-Com a música a tocar, escolha Metadados do Windows no menu do extra. Esta opção consulta as sessões multimédia disponibilizadas ao Windows, dando prioridade à sessão atual se estiver em reprodução. Não capta áudio, não precisa de chaves API e não contacta serviços externos. Apenas funciona com leitores que partilham metadados com o Windows. Se nenhum leitor comunicar o título, não é possível determinar a música pelo som através desta opção. A indicação reprodução não confirmada significa que a sessão atual forneceu um título, mas não confirmou que estava a tocar. Em caso de erro, utiliza Abrir diagnóstico para consultar diagnostico-metadados.json.
+Com a música a tocar, escolha Metadados do Windows no menu do extra. A consulta é local e não capta áudio, não necessita de chaves API nem contacta serviços externos.
+
+O extra tenta os seguintes métodos pela ordem indicada:
+
+- Sessões multimédia do Windows (SMTC): identifica o título e o intérprete disponibilizados pelos leitores compatíveis, dando prioridade à sessão em reprodução.
+- Winamp: se estiver a tocar, consulta o texto do título da janela. Quando o formato for Intérprete - Música, separa os dois elementos. Em formatos personalizados, pode apresentar apenas a descrição do leitor. Se o título estiver oculto ou a deslocar-se, a identificação pode falhar.
+- Windows Media Player clássico: tenta ligar temporariamente ao leitor já aberto através da interface COM documentada pela Microsoft, em modo de leitura. Só apresenta resultados se o leitor confirmar que está em reprodução. A consulta é isolada no PowerShell e utiliza código C# de origem compilado localmente pelo próprio Windows; não distribui DLLs. Esta integração pode depender da instalação do leitor e das políticas do Windows.
+
+Se estiverem vários leitores a tocar, o extra dá prioridade aos métodos pela ordem indicada. Para testar um leitor específico, deixe apenas esse leitor em reprodução. A indicação reprodução não confirmada significa que uma sessão do Windows forneceu um título sem confirmar que estava a tocar.
+
+Se nenhum leitor disponibilizar o título por estes métodos, esta opção não consegue identificar a música pelo som. Em caso de erro, escolha Abrir diagnóstico para consultar diagnostico-metadados.json.
 
 ## Resultados
 
@@ -113,7 +123,7 @@ A janela de resultados apresenta o título, o intérprete e a pontuação de cor
 
 ## Diagnóstico e privacidade
 
-A opção Abrir diagnóstico dá acesso à gravação audio.wav e aos ficheiros diagnostico.json, diagnostico-ficheiro.json e diagnostico-metadados.json, quando existentes. Revê o conteúdo dos diagnósticos antes de os partilhar.
+A opção Abrir diagnóstico dá acesso à gravação audio.wav e aos ficheiros diagnostico.json, diagnostico-ficheiro.json e diagnostico-metadados.json, quando existentes. Reveja o conteúdo dos diagnósticos antes de os partilhar. O diagnóstico dos metadados indica os métodos tentados e não guarda intencionalmente os títulos ou intérpretes identificados.
 
 As configurações são guardadas no ficheiro identificadorMusicaNVDA.json, na pasta de configuração do NVDA. Numa instalação normal, o caminho é `%APPDATA%\nvda\identificadorMusicaNVDA.json`.
 

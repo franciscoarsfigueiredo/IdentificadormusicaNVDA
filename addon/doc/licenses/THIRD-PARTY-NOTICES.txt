@@ -27,3 +27,8 @@ Use of those services remains subject to their own terms and pricing.
 Audio is sent to the selected acoustic recognition service; AcoustID receives
 a fingerprint and file duration. The add-on does not claim endorsement by
 any service provider. Windows metadata retrieval runs locally.
+
+Local player metadata alternatives use documented Windows window messages
+and COM interfaces. Original C# source in the add-on is compiled on demand
+by the Windows PowerShell Add-Type facility for the WMP Legacy probe; no
+third-party code or compiled plugin is redistributed for this purpose.

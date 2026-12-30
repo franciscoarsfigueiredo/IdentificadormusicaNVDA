@@ -2,7 +2,7 @@
 
 Francisco Figueiredo and Francisco José Piedade.
 
-An independent, accessible NVDA add-on for identifying music in system audio and microphone recordings through AudD or ACRCloud, identifying full music files through AcoustID, and retrieving Windows media metadata locally. External API credentials are supplied by the user. AudD and ACRCloud may charge for recognition; AcoustID free access is limited to non-commercial use.
+An independent, accessible NVDA add-on for identifying music in system audio and microphone recordings through AudD or ACRCloud, identifying full music files through AcoustID, and retrieving media metadata locally from Windows media sessions, Winamp, and Windows Media Player Legacy when they expose usable data. External API credentials are supplied by the user. AudD and ACRCloud may charge for recognition; AcoustID free access is limited to non-commercial use.
 
 This public edition does not include unofficial recognition integrations or prebuilt third-party binaries. Chromaprint (fpcalc.exe) is downloaded and installed separately by each user.
 

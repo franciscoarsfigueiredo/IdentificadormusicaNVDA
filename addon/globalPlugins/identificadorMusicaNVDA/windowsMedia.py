@@ -8,6 +8,8 @@ changes. Windows PowerShell is used for its built-in WinRT projection.
 import json
 import os
 import subprocess
+import addonHandler
+addonHandler.initTranslation()
 
 # The command is fixed at source level, not constructed from media text.
 # Keep it ASCII so Windows PowerShell can receive it without codepage issues.

@@ -163,6 +163,116 @@ class WindowsMetadataTests(unittest.TestCase):
         with patch.object(media.os.path,'isfile',return_value=False):
             self.assertIn('System32',media.powershell_path())
 
+class LegacyMetadataTests(unittest.TestCase):
+    def setUp(self):
+        self.legacy=plugin.legacyMedia
+
+    def winamp(self, caption="2. Artista - Canção - Winamp", playback=1, position=1):
+        windows=Mock()
+        windows.find.return_value=123
+        windows.title.return_value=caption
+        windows.ipc.side_effect=lambda hwnd,selector: playback if selector==self.legacy.IPC_ISPLAYING else position
+        return windows
+
+    def test_winamp_caption_and_state(self):
+        windows=self.winamp()
+        report={}
+        self.assertEqual(self.legacy.query_winamp(report,windows),("Canção","Artista"))
+        self.assertEqual(report,{'playback':1,'status':'ok','method':'window_caption'})
+        self.assertNotIn("Canção",json.dumps(report))
+        self.assertEqual(windows.find.call_args.args,('Winamp v1.x',))
+        self.assertEqual({a.args[1] for a in windows.ipc.call_args_list},{104,125})
+
+    def test_winamp_custom_title_without_artist(self):
+        parse=self.legacy.parse_winamp_caption
+        self.assertEqual(parse('7. A - B - C - Winamp',6),('A - B - C',''))
+        self.assertEqual(parse('3. Canção - Winamp',2),('Canção',''))
+        self.assertEqual(parse('Canção - Winamp 5.9.1'),('Canção',''))
+        self.assertIsNone(parse('Winamp'))
+        self.assertIsNone(parse('Preferences'))
+        self.assertIsNone(parse(''))
+
+    def test_winamp_paused_and_changed(self):
+        for state in (0,3,None):
+            windows=self.winamp(playback=state)
+            report={}
+            self.assertIsNone(self.legacy.query_winamp(report,windows))
+            windows.title.assert_not_called()
+        windows=self.winamp()
+        windows.ipc.side_effect=[1,1,2,1]
+        report={}
+        self.assertIsNone(self.legacy.query_winamp(report,windows))
+        self.assertEqual(report['status'],'changed')
+
+    def test_winamp_absent(self):
+        windows=self.winamp()
+        windows.find.return_value=0
+        report={}
+        self.assertIsNone(self.legacy.query_winamp(report,windows))
+        self.assertEqual(report['status'],'not_running')
+        windows.ipc.assert_not_called()
+
+    def wmp_result(self, data, returncode=0):
+        return types.SimpleNamespace(
+          stdout=json.dumps(data,ensure_ascii=False).encode('utf-8'),stderr=b'',returncode=returncode)
+
+    def test_wmp_no_process_no_probe(self):
+        windows=Mock(); windows.find.return_value=0
+        report={}
+        with patch.object(self.legacy.subprocess,'run') as run:
+            self.assertIsNone(self.legacy.query_wmp(report,windows))
+            run.assert_not_called()
+        self.assertEqual(report['status'],'not_running')
+
+    def test_wmp_remote_result(self):
+        windows=Mock(); windows.find.return_value=100
+        report={}
+        with patch.object(self.legacy.subprocess,'run',return_value=self.wmp_result(
+          {'status':'ok','playback':3,'title':'Canção','artist':'Artista'})) as run:
+            self.assertEqual(self.legacy.query_wmp(report,windows),('Canção','Artista'))
+            self.assertIn('-STA',run.call_args.args[0])
+            self.assertNotIn('-ExecutionPolicy',run.call_args.args[0])
+            self.assertIn('if (-not [bool]$player.isRemote)',run.call_args.args[0][-1])
+            self.assertIn('SetClientSite(null)',run.call_args.args[0][-1])
+            self.assertEqual(run.call_args.kwargs['timeout'],18)
+        self.assertEqual(report['status'],'ok')
+        self.assertNotIn('title',report)
+
+    def test_wmp_errors_and_no_playback(self):
+        windows=Mock(); windows.find.return_value=100
+        for data,code in (({'status':'not_remote'},0),
+                          ({'status':'not_playing','playback':2},0),
+                          ({'status':'error','stage':'connecting','detail':'Example'},1),
+                          ({'status':'ok','playback':2,'title':'Wrong'},0)):
+            report={}
+            with self.subTest(data=data),patch.object(self.legacy.subprocess,'run',return_value=self.wmp_result(data,code)):
+                self.assertIsNone(self.legacy.query_wmp(report,windows))
+            self.assertEqual(report['status'],data['status'])
+        report={}
+        with patch.object(self.legacy.subprocess,'run',side_effect=self.legacy.subprocess.TimeoutExpired('example',18)):
+            self.assertIsNone(self.legacy.query_wmp(report,windows))
+            self.assertEqual(report['status'],'timeout')
+
+    def test_prefer_windows_playing(self):
+        report={}
+        with patch.object(self.legacy.windowsMedia,'query',return_value=('Title','Artist',True)),patch.object(self.legacy,'PlayerWindows') as windows:
+            self.assertEqual(self.legacy.query(report),('Title','Artist',True,'windows'))
+            windows.assert_not_called()
+        self.assertEqual(report['source'],'windows')
+
+    def test_fallback_winamp_then_wmp(self):
+        for winamp,wmp,expected in [(('Winamp track','Artist'),None,'winamp'),(None,('WMP track','Artist'),'wmp')]:
+            report={}
+            with self.subTest(expected=expected),patch.object(self.legacy.windowsMedia,'query',side_effect=RuntimeError('No session')),patch.object(self.legacy,'PlayerWindows'),patch.object(self.legacy,'query_winamp',return_value=winamp),patch.object(self.legacy,'query_wmp',return_value=wmp) as query_wmp:
+                self.assertEqual(self.legacy.query(report)[3],expected)
+                if expected=='winamp': query_wmp.assert_not_called()
+            self.assertEqual(report['source'],expected)
+            self.assertIn('error',report['attempts']['windows'])
+
+    def test_unconfirmed_windows_fallback(self):
+        with patch.object(self.legacy.windowsMedia,'query',return_value=('Provisional','Artist',False)),patch.object(self.legacy,'PlayerWindows'),patch.object(self.legacy,'query_winamp',return_value=None),patch.object(self.legacy,'query_wmp',return_value=None):
+            self.assertEqual(self.legacy.query({}),('Provisional','Artist',False,'windows'))
+
 class PackageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

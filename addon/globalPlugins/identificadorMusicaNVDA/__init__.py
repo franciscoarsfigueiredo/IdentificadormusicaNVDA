@@ -6,7 +6,7 @@ import globalPluginHandler, scriptHandler, ui, tones, gui, wx, config, globalVar
 import datetime
 import os, json, threading, subprocess, urllib.request, urllib.parse, urllib.error, wave, struct, math
 from .capture import capture, microphones
-from . import services17, windowsMedia
+from . import services17, windowsMedia, legacyMedia
 import addonHandler
 addonHandler.initTranslation()
 
@@ -267,8 +267,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         def run():
             report={}; matches=[]
             try:
-                title,artist,playing=windowsMedia.query(report)
-                msg=_('Metadados do Windows') if playing else _('Metadados do Windows (reprodução não confirmada).')
+                title,artist,playing,source=legacyMedia.query(report)
+                if source=='winamp':
+                    msg=_('Metadados apresentados pelo Winamp.')
+                elif source=='wmp':
+                    msg=_('Metadados do Windows Media Player clássico.')
+                else:
+                    msg=_('Metadados do Windows') if playing else _('Metadados do Windows (reprodução não confirmada).')
                 matches=[(None,title,artist)]
             except Exception as e:
                 msg=str(e); report['error']=msg
