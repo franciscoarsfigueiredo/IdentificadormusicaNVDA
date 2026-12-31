@@ -6,6 +6,7 @@ An independent, accessible NVDA add-on for identifying music in system audio and
 
 This public edition does not include unofficial recognition integrations or prebuilt third-party binaries. Chromaprint (fpcalc.exe) is downloaded and installed separately by each user.
 
+- [Download / Transferir o extra](https://raw.githubusercontent.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/main/download/identificadorMusicaNVDA.nvda-addon)
 - [Ajuda em português](addon/doc/pt/readme.md)
 - [English help](addon/doc/en/readme.md)
 - [License and external services](addon/doc/licenses/THIRD-PARTY-NOTICES.txt)

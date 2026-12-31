@@ -4,7 +4,7 @@
 
 A informação sobre a versão e a compatibilidade com o NVDA consta do manifesto do extra, acessível através da Loja de extras ou do gestor de extras.
 
-[Versões no GitHub](https://github.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/releases)
+[Transferir a última versão do extra](https://raw.githubusercontent.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/main/download/identificadorMusicaNVDA.nvda-addon)
 
 ## Apresentação
 

@@ -4,7 +4,7 @@
 
 The add-on manifest contains version and NVDA compatibility information, available through the Add-on Store or add-on manager.
 
-[GitHub releases](https://github.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/releases)
+[Download the latest add-on version](https://raw.githubusercontent.com/franciscoarsfigueiredo/IdentificadormusicaNVDA/main/download/identificadorMusicaNVDA.nvda-addon)
 
 ## Introduction
 

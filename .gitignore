@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 *.nvda-addon
+!download/identificadorMusicaNVDA.nvda-addon
 *.wav
 diagnostico*.json
 identificadorMusicaNVDA.json
